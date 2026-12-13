@@ -13,6 +13,7 @@ createApp({
   staticDir: fileURLToPath(new URL('../dist', import.meta.url)),
   trustProxy: env.TRUST_PROXY === 'true',
   perDayTotal: Number(env.DAILY_REQUEST_LIMIT ?? 9500)
-}).listen(port, env.HOST ?? '127.0.0.1', () => {
-  console.log(`Community Picker on http://${env.HOST ?? '127.0.0.1'}:${port} (YouTube key ${apiKey ? 'set' : 'not set'})`);
+})
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Community Picker running on port ${PORT}`);
 });
